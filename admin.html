@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Admin â€” HoN Reborn HWID Bypass</title>
+<style>
+  :root{--bg:#000000;--panel:#0a0a0a;--line:#262626;--txt:#ededed;--dim:#a1a1a1;--gold:#f5a623}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000000;color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  .layout{display:flex;min-height:100vh}
+  aside{width:220px;border-right:1px solid var(--line);padding:24px;flex-shrink:0}
+  aside .brand{font-weight:700;font-size:1.1rem}
+  aside .brand span{color:var(--gold)}
+  aside nav{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+  aside nav a{color:var(--dim);text-decoration:none;padding:8px 12px;border-radius:6px}
+  aside nav a.active,aside nav a:hover{color:var(--txt);background:var(--panel)}
+  main{flex:1;padding:32px;max-width:900px}
+  h1{font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+  .card .label{color:var(--dim);font-size:.85rem}
+  .card .value{font-size:1.8rem;font-weight:700;margin-top:4px}
+  .card .value.gold{color:var(--gold)}
+  form{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+  input{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px 14px;font-size:.95rem}
+  button{background:#ffffff;color:#000000;border:none;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer}
+  .err{color:#ff6b6b;margin-top:12px}
+  @media (max-width:640px){aside{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">Mr Kadi <span>Admin</span></div>
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <a href="./">Back to site</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>Dashboard</h1>
+    <form id="login-form">
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p class="err" id="err" hidden>Wrong password.</p>
+    <div id="stats" hidden>
+      <div class="cards">
+        <div class="card"><div class="label">Total visitors</div><div class="value gold" id="visitors">â€”</div></div>
+        <div class="card"><div class="label">Site</div><div class="value" style="font-size:1rem">mrkadii.github.io/MrKadii</div></div>
+        <div class="card"><div class="label">Status</div><div class="value" style="font-size:1rem">Online</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var form = document.getElementById('login-form');
+  var err = document.getElementById('err');
+  var stats = document.getElementById('stats');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (document.getElementById('pw').value !== '255654961Oo') { err.hidden = false; return; }
+    err.hidden = true;
+    stats.hidden = false;
+    fetch('https://abacus.jasoncameron.dev/get/mrkadii/honreborn-bypass')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ document.getElementById('visitors').textContent = d.value; })
+      .catch(function(){ document.getElementById('visitors').textContent = 'â€”'; });
+  });
+})();
+</script>
+</body>
+</html>
