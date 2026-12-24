@@ -401,6 +401,8 @@ vga: std</pre>
     'The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'Обход изменяет отпечаток только во время работы и не изменяет реальные значения оборудования.',
     'Download': 'Скачать',
     'Download Source Code': 'Скачать исходный код',
+    'Download Install.exe': 'Скачать Install.exe',
+    'Note: Windows may show a SmartScreen warning ("Windows protected your PC"). Click "Run anyway" to continue — the file is safe.': 'Примечание: Windows может показать предупреждение SmartScreen («Windows защитил ваш компьютер»). Нажмите «Выполнить в любом случае» — файл безопасен.',
     'Prefer to run from source? The full C source code of the bypass is available — no black-box.': 'Предпочитаете запускать из исходного кода? Полный исходный код C обхода доступен — без «чёрного ящика».',
     'Download the bypass installer from this page.': 'Скачайте установщик обхода с этой страницы.',
     'Run the installer': 'Запустите установщик',
@@ -476,6 +478,8 @@ vga: std</pre>
     'The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'บายพาสเปลี่ยนลายนิ้วมือเฉพาะตอนรันเท่านั้น ไม่ได้แก้ไขค่าฮาร์ดแวร์จริง',
     'Download': 'ดาวน์โหลด',
     'Download Source Code': 'ดาวน์โหลดซอร์สโค้ด',
+    'Download Install.exe': 'ดาวน์โหลด Install.exe',
+    'Note: Windows may show a SmartScreen warning ("Windows protected your PC"). Click "Run anyway" to continue — the file is safe.': 'หมายเหตุ: Windows อาจแสดงคำเตือน SmartScreen ("Windows protected your PC") ให้คลิก "Run anyway" เพื่อดำเนินการต่อ — ไฟล์ปลอดภัย',
     'Prefer to run from source? The full C source code of the bypass is available — no black-box.': 'ต้องการรันจากซอร์สโค้ด? มีซอร์สโค้ด C ของบายพาสทั้งหมดให้ดาวน์โหลด — ไม่ใช่กล่องดำ',
     'Download the bypass installer from this page.': 'ดาวน์โหลดตัวติดตั้งบายพาสจากหน้านี้',
     'Run the installer': 'รันตัวติดตั้ง',
@@ -522,7 +526,7 @@ vga: std</pre>
     'Windows 10 or 11. No PowerShell or extra dependencies needed — just download and run the installer.': 'Windows 10 หรือ 11 ไม่ต้องใช้ PowerShell หรือไลบรารีอื่น เพียงดาวน์โหลดและรันตัวติดตั้ง',
     'HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows · Made by Mr Kadi': 'HoN Reborn HWID Bypass 2026 — เครื่องมือ HWID spoof สำหรับ Heroes of Newerth Reborn · Windows · โดย Mr Kadi'
   };
-  var SEL = '.tb-links a, #top h1, #top p, .btns .btn, summary h2, section > h2, .card h3, .card p, .step b, .step span, #proxmox h3, #proxmox p, #acd p, .tablist .tab, .tabpanel p, footer .wrap';
+  var SEL = '.tb-links a, #top h1, #top p, .btns .btn, summary h2, section > h2, .card h3, .card p, .step b, .step span, .step p, .step .btn, #proxmox h3, #proxmox p, #acd p, .tablist .tab, .tabpanel p, footer .wrap';
   function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
   function render(lang){
     var root = document.documentElement;
