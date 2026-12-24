@@ -51,12 +51,12 @@
     {
       "@type": "Question",
       "name": "How do I set it up?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Put honbypass.ps1 and honbypass.ps1 restore in one folder, run pwsh -NoProfile -File honbypass.ps1, reboot once, then log in to the HoN Reborn client." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Download Kurulum.exe, double-click it and accept the admin prompt. It installs automatically and the bypass runs in the background." }
     },
     {
       "@type": "Question",
       "name": "Can I undo the changes?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Original values are saved to hwid-backup.json on the first run and honbypass.ps1 restore restores them exactly." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The bypass only changes the fingerprint at runtime and does not modify the real hardware values." }
     }
   ]
 }
@@ -206,9 +206,8 @@
          the client reads the new identity right away.</p>
     </div>
     <div class="card">
-      <h3>Reversible</h3>
-      <p>All previous values are saved to <code>hwid-backup.json</code> on first run;
-         restore them with <code>honbypass.ps1 restore</code>.</p>
+      <h3>Safe</h3>
+      <p>The bypass only changes the fingerprint at runtime and does not modify the real hardware values.</p>
     </div>
   </div>
   </details>
@@ -219,16 +218,17 @@
     <summary><h2 style="display:inline">Setup</h2></summary>
     <div class="steps" style="margin-top:16px">
     <div class="step">
-      <div><b>Prepare the folder</b>
-      <span>Put <code>honbypass.ps1</code> and <code>honbypass.ps1 restore</code> in one folder.</span></div>
+      <div><b>Download</b>
+      <span>Download the bypass installer from this page.</span>
+      <p style="margin-top:10px"><a href="https://github.com/MrKadii/MrKadii/raw/main/Install.exe" class="btn btn-primary" download>Download Install.exe</a></p></div>
     </div>
     <div class="step">
-      <div><b>Double-click</b>
-      <span>Run <code>pwsh -NoProfile -File honbypass.ps1</code> (self-elevating); you'll see OK/FAILED output for each step.</span></div>
+      <div><b>Run the installer</b>
+      <span>Double-click <code>Install.exe</code> and accept the admin prompt. It installs automatically — no extra steps needed.</span></div>
     </div>
     <div class="step">
-      <div><b>Restart</b>
-      <span>Reboot the system once so the new computer name is fully applied.</span></div>
+      <div><b>Done</b>
+      <span>The bypass is now active. It runs in the background and automatically changes the machine fingerprint every time HoN Reborn starts.</span></div>
     </div>
     <div class="step">
       <div><b>Log in</b>
@@ -269,8 +269,7 @@
     </div>
     <div class="step">
       <div><b>Polish inside the VM</b>
-      <span>Run <code>honbypass.ps1</code> inside the VM if you want an extra layer (fresh MachineGuid,
-      cleared client caches). Then launch HoN Reborn and log in — the account is independent.</span></div>
+      <span>Run the bypass installer inside the VM if you want an extra layer. Then launch HoN Reborn and log in — the account is independent.</span></div>
     </div>
   </div>
   <h3 style="color:var(--accent);margin-top:22px;font-size:1rem">Recommended VM configuration</h3>
@@ -356,15 +355,15 @@ vga: std</pre>
     <p>No reboot needed. Just close and reopen the HoN Reborn client — caches are cleared, so the new identity is read as soon as the window opens.</p>
   </div>
   <div class="tabpanel" role="tabpanel" id="faq-4" aria-labelledby="tab-4" hidden>
-    <p>Yes. Every original value is saved to <code>hwid-backup.json</code> on the first run. Run <code>honbypass.ps1 restore</code> to restore them exactly.</p>
+    <p>No. The bypass only changes the fingerprint at runtime and does not modify the real hardware values.</p>
   </div>
   <div class="tabpanel" role="tabpanel" id="faq-5" aria-labelledby="tab-5" hidden>
-    <p>Windows 10 or 11 with PowerShell 7+ (<code>pwsh</code>), or Linux with pwsh. Windows PowerShell 5.1 works too. No installer, no dependencies — run <code>pwsh -NoProfile -File honbypass.ps1</code>.</p>
+    <p>Windows 10 or 11. No PowerShell or extra dependencies needed — just download and run the installer.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows/Linux · PowerShell 7+ (pwsh)</div>
+  <div class="wrap">HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows · Made by Mr Kadi</div>
 </footer>
 
 <script>
@@ -395,14 +394,14 @@ vga: std</pre>
     'Refreshes CPU identity/name, BIOS and SMBIOS registry caches, and changes the network adapter MAC address.': 'รีเฟรชชื่อและข้อมูลของ CPU รวมถึงแคชรีจิสตรีของ BIOS และ SMBIOS พร้อมเปลี่ยน MAC address ของการ์ดเครือข่าย',
     'Client state': 'สถานะของไคลเอนต์',
     'Clears Juvio caches, install.bin and reconnect.cfg identities so the client reads the new identity right away.': 'ล้างแคชของ Juvio รวมทั้งข้อมูลใน install.bin และ reconnect.cfg เพื่อให้ไคลเอนต์อ่านข้อมูลประจำเครื่องใหม่ทันที',
-    'Reversible': 'ย้อนกลับได้',
-    'All previous values are saved to hwid-backup.json on first run; restore them with honbypass.ps1 restore.': 'ค่าเดิมทั้งหมดถูกบันทึกไว้ใน hwid-backup.json ตั้งแต่การรันครั้งแรก คืนค่าได้ด้วย honbypass.ps1 restore',
-    'Prepare the folder': 'เตรียมโฟลเดอร์',
-    'Put honbypass.ps1 and honbypass.ps1 restore in one folder.': 'วาง honbypass.ps1 และ honbypass.ps1 restore ไว้ในโฟลเดอร์เดียวกัน',
-    'Double-click': 'ดับเบิลคลิก',
-    'Run pwsh -NoProfile -File honbypass.ps1 (self-elevating); you\'ll see OK/FAILED output for each step.': 'รัน pwsh -NoProfile -File honbypass.ps1 (ยกระดับสิทธิ์อัตโนมัติ) คุณจะเห็นผล OK/FAILED ในแต่ละขั้น',
-    'Restart': 'รีสตาร์ต',
-    'Reboot the system once so the new computer name is fully applied.': 'รีสตาร์ตเครื่องหนึ่งครั้งเพื่อให้ชื่อเครื่องใหม่มีผลอย่างสมบูรณ์',
+    'Safe': 'ปลอดภัย',
+    'The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'บายพาสเปลี่ยนลายนิ้วมือเฉพาะตอนรันเท่านั้น ไม่ได้แก้ไขค่าฮาร์ดแวร์จริง',
+    'Download': 'ดาวน์โหลด',
+    'Download the bypass installer from this page.': 'ดาวน์โหลดตัวติดตั้งบายพาสจากหน้านี้',
+    'Run the installer': 'รันตัวติดตั้ง',
+    'Double-click Kurulum.exe and accept the admin prompt. It installs automatically — no extra steps needed.': 'ดับเบิลคลิก Kurulum.exe และยอมรับพรอมต์แอดมิน ติดตั้งอัตโนมัติ ไม่ต้องทำขั้นตอนอื่น',
+    'Done': 'เสร็จสิ้น',
+    'The bypass is now active. It runs in the background and automatically changes the machine fingerprint every time HoN Reborn starts.': 'บายพาสทำงานแล้ว ทำงานเบื้องหลังและเปลี่ยนลายนิ้วมือเครื่องโดยอัตโนมัติทุกครั้งที่เปิด HoN Reborn',
     'Log in': 'เข้าสู่ระบบ',
     'Open the HoN Reborn client and log in with your second account — it\'s a clean identity now.': 'เปิดไคลเอนต์ HoN Reborn แล้วเข้าสู่ระบบด้วยบัญชีที่สอง — ตอนนี้เป็นข้อมูลประจำเครื่องที่สะอาดแล้ว',
     'Full bypass with Proxmox': 'Bypass อย่างสมบูรณ์ด้วย Proxmox',
@@ -416,7 +415,7 @@ vga: std</pre>
     'Clone for more accounts': 'โคลนเพื่อเพิ่มบัญชี',
     'Full-clone the template VM for each additional account. Every clone boots with a fresh identity; linked clones share disk but still present separate hardware to the client.': 'โคลนแบบเต็มจาก VM ต้นแบบสำหรับทุกบัญชีที่เพิ่ม แต่ละโคลนบูตด้วยตัวตนใหม่ ส่วน linked clone ใช้ดิสก์ร่วมกันแต่ยังแสดงฮาร์ดแวร์แยกให้ไคลเอนต์',
     'Polish inside the VM': 'ปรับแต่งต่อใน VM',
-    'Run honbypass.ps1 inside the VM if you want an extra layer (fresh MachineGuid, cleared client caches). Then launch HoN Reborn and log in — the account is independent.': 'รัน honbypass.ps1 ใน VM ถ้าต้องการอีกชั้นหนึ่ง (MachineGuid ใหม่, ล้างแคชของไคลเอนต์) จากนั้นเปิด HoN Reborn และเข้าสู่ระบบ — บัญชีนี้แยกอิสระ',
+    'Run the bypass installer inside the VM if you want an extra layer. Then launch HoN Reborn and log in — the account is independent.': 'รันตัวติดตั้งบายพาสใน VM ถ้าต้องการอีกชั้นหนึ่ง จากนั้นเปิด HoN Reborn และเข้าสู่ระบบ — บัญชีนี้แยกอิสระ',
     'Recommended VM configuration': 'การตั้งค่า VM ที่แนะนำ',
     'Tune the VM directly on the Proxmox host: nano /etc/pve/qemu-server/100.conf': 'ปรับแต่ง VM ได้โดยตรงจากไฟล์คอนฟิกบนโฮสต์ Proxmox: nano /etc/pve/qemu-server/100.conf',
     'Passes the real CPU model through and hides the KVM hypervisor signature, so the client sees bare-metal hardware instead of a virtual machine.': 'ส่งผ่านรุ่น CPU จริงและซ่อนลายเซ็นของ KVM hypervisor ไคลเอนต์จึงเห็นฮาร์ดแวร์จริงไม่ใช่เครื่องเสมือน',
@@ -439,9 +438,9 @@ vga: std</pre>
     'It writes fresh values into MachineGuid, NT Identifier, ComputerName and InstallDate, refreshes CPU/BIOS registry caches, sets a new MAC address, and clears the HoN Reborn client caches — so the next launch sees a completely new machine.': 'เขียนค่าใหม่ลง MachineGuid, NT Identifier, ComputerName และ InstallDate รีเฟรชแคชรีจิสตรีของ CPU/BIOS ตั้ง MAC address ใหม่ และล้างแคชของไคลเอนต์ HoN Reborn — เปิดครั้งถัดไปจะเห็นเป็นเครื่องใหม่ทันที',
     'Yes. Each run generates a new identity, so a second account also appears as an independent player on the same machine.': 'ได้ แต่ละครั้งที่รันจะสร้างตัวตนใหม่ บัญชีที่สองจึงแสดงเป็นผู้เล่นอิสระบนเครื่องเดียวกัน',
     'No reboot needed. Just close and reopen the HoN Reborn client — caches are cleared, so the new identity is read as soon as the window opens.': 'ไม่ต้องรีสตาร์ต แค่ปิดแล้วเปิดไคลเอนต์ HoN Reborn ใหม่ แคชถูกล้างไว้แล้ว จึงอ่านตัวตนใหม่ทันทีที่หน้าต่างเปิด',
-    'Yes. Every original value is saved to hwid-backup.json on the first run. Run honbypass.ps1 restore to restore them exactly.': 'ได้ ค่าเดิมทั้งหมดถูกบันทึกใน hwid-backup.json ตั้งแต่รันครั้งแรก สั่ง honbypass.ps1 restore เพื่อคืนค่าตามเดิม',
-    'Windows 10 or 11 with PowerShell 7+ (pwsh), or Linux with pwsh. Windows PowerShell 5.1 works too. No installer, no dependencies — run pwsh -NoProfile -File honbypass.ps1.': 'Windows 10 หรือ 11 พร้อม PowerShell 7 ขึ้นไป (pwsh) หรือ Linux ที่มี pwsh Windows PowerShell 5.1 ก็ใช้ได้ ไม่มีตัวติดตั้ง ไม่ต้องพึ่งไลบรารีภายนอก สั่ง pwsh -NoProfile -File honbypass.ps1',
-    'HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows/Linux · PowerShell 7+ (pwsh)': 'HoN Reborn HWID Bypass 2026 — เครื่องมือ HWID spoof สำหรับ Heroes of Newerth Reborn · Windows/Linux · PowerShell 7 ขึ้นไป (pwsh)'
+    'No. The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'ไม่ บายพาสเปลี่ยนลายนิ้วมือเฉพาะตอนรันเท่านั้น ไม่ได้แก้ไขค่าฮาร์ดแวร์จริง',
+    'Windows 10 or 11. No PowerShell or extra dependencies needed — just download and run the installer.': 'Windows 10 หรือ 11 ไม่ต้องใช้ PowerShell หรือไลบรารีอื่น เพียงดาวน์โหลดและรันตัวติดตั้ง',
+    'HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows · Made by Mr Kadi': 'HoN Reborn HWID Bypass 2026 — เครื่องมือ HWID spoof สำหรับ Heroes of Newerth Reborn · Windows · โดย Mr Kadi'
   };
   var SEL = '.tb-links a, #top h1, #top p, .btns .btn, summary h2, section > h2, .card h3, .card p, .step b, .step span, #proxmox h3, #proxmox p, #acd p, .tablist .tab, .tabpanel p, footer .wrap';
   function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
