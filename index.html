@@ -615,6 +615,26 @@ vga: std</pre>
   }
 })();
 </script>
+<!-- Analytics: GA4 + Clarity (IDs are placeholders until configured) -->
+<script>
+(function(){
+  var GA_ID = 'G-B2HBK58Y4B';
+  var CLARITY_ID = 'zyb0hm3vsl';
+  if (GA_ID.indexOf('XXXX') !== -1 || CLARITY_ID.indexOf('XXXX') !== -1) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', GA_ID, { 'anonymize_ip': true });
+  var c = document.createElement('script');
+  c.text = "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;document.head.appendChild(t)})(window,document,'clarity','script','" + CLARITY_ID + "');";
+  document.head.appendChild(c);
+})();
+</script>
 
 </body>
 </html>

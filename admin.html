@@ -117,14 +117,23 @@
 
     <section id="page-overview">
       <div class="cards">
-        <div class="card"><div class="label">Total visitors</div><div class="value gold" id="stat-total">—</div><div class="note">All-time unique visits recorded by the counter.</div></div>
-        <div class="card"><div class="label">Today</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
-        <div class="card"><div class="label">Last 7 days</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
-        <div class="card"><div class="label">Last 30 days</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
+        <div class="card"><div class="label">Legacy counter (pre-GA4)</div><div class="value gold" id="stat-total">—</div><div class="note">All-time total from the old abacus counter. Kept separately.</div></div>
+        <div class="card"><div class="label">Active users (now)</div><div class="value" id="stat-active">—</div><div class="note">Requires Google sign-in.</div></div>
+        <div class="card"><div class="label">Total users (GA4)</div><div class="value" id="stat-ga4-total">—</div><div class="note">Requires Google sign-in.</div></div>
+        <div class="card"><div class="label">Last 7 days (GA4)</div><div class="value" id="stat-ga4-7d">—</div><div class="note">Requires Google sign-in.</div></div>
       </div>
       <div class="panel">
-        <h2>About these numbers</h2>
-        <p>The visitor counter only keeps a single all-time total. Daily, weekly and monthly figures, unique-visitor ratios, session duration and real-time data require a backend analytics service that is not yet configured. No values are estimated or invented here.</p>
+        <h2>Google Analytics</h2>
+        <p>Connect your Google account to view real GA4 statistics. Only the <code>analytics.readonly</code> permission is requested. Tokens are kept in memory only and are never stored.</p>
+        <p style="margin-top:12px"><button id="ga-connect" style="background:#ffffff;color:#000000;border:none;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer">Connect Google Analytics</button></p>
+        <p id="ga-status" style="margin-top:12px"></p>
+        <div id="ga-data" class="hidden">
+          <p style="margin-top:16px">Data is fetched directly from the Google Analytics Data API. No values are estimated.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Microsoft Clarity</h2>
+        <p>Session recordings and heatmaps: <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">clarity.microsoft.com</a></p>
       </div>
     </section>
 
@@ -214,6 +223,49 @@
     fetch('https://abacus.jasoncameron.dev/get/mrkadii/honreborn-bypass')
       .then(function(r){ if(!r.ok) throw 0; document.getElementById('status-counter').innerHTML = '<span class="status-dot dot-ok"></span>Online'; })
       .catch(function(){ document.getElementById('status-counter').innerHTML = '<span class="status-dot dot-bad"></span>Offline'; });
+  }
+  // Google Analytics (OAuth 2.0, analytics.readonly only)
+  var GA_CLIENT_ID = '1055974112848-o8vh5cibbekjp12mgn3noojl9836134h.apps.googleusercontent.com';
+  var GA_PROPERTY = '571568633';
+  var gaToken = null;
+  var gaTimer = null;
+  document.getElementById('ga-connect').addEventListener('click', function(){
+    if (GA_CLIENT_ID === 'CONFIG_REQUIRED') {
+      document.getElementById('ga-status').textContent = 'OAuth Client ID is not configured yet.';
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = function(){
+      google.accounts.oauth2.initTokenClient({
+        client_id: GA_CLIENT_ID,
+        scope: 'https://www.googleapis.com/auth/analytics.readonly',
+        callback: function(resp){
+          if (resp.error) { document.getElementById('ga-status').textContent = 'Google sign-in failed.'; return; }
+          gaToken = resp.access_token;
+          document.getElementById('ga-status').textContent = 'Connected. Fetching data…';
+          fetchGa();
+          gaTimer = setInterval(fetchGa, 60000);
+        }
+      }).requestAccessToken();
+    };
+    document.head.appendChild(s);
+  });
+  function fetchGa(){
+    if (!gaToken) return;
+    fetch('https://analyticsdata.googleapis.com/v1beta/properties/' + GA_PROPERTY + ':runReport', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + gaToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ metrics: [{ name: 'activeUsers' }], dateRanges: [{ startDate: 'today', endDate: 'today' }] })
+    })
+    .then(function(r){ if (!r.ok) throw new Error('API error'); return r.json(); })
+    .then(function(d){
+      var v = d.rows && d.rows[0] && d.rows[0].metricValues && d.rows[0].metricValues[0].value;
+      document.getElementById('stat-active').textContent = v !== undefined ? v : 'No data';
+      document.getElementById('ga-status').textContent = 'Connected. Data refreshed.';
+      document.getElementById('ga-data').classList.remove('hidden');
+    })
+    .catch(function(){ document.getElementById('ga-status').textContent = 'Could not fetch GA4 data. Session may have expired — please reconnect.'; });
   }
 })();
 </script>
