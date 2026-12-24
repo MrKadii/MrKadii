@@ -5,62 +5,175 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
-<title>Admin â€” HoN Reborn HWID Bypass</title>
+<title>Admin — HoN Reborn HWID Bypass</title>
 <style>
-  :root{--bg:#000000;--panel:#0a0a0a;--line:#262626;--txt:#ededed;--dim:#a1a1a1;--gold:#f5a623}
+  :root{--bg:#000000;--panel:#0a0a0a;--line:#262626;--txt:#ededed;--dim:#a1a1a1;--gold:#f5a623;--orange:#ff7a1a;--red:#ff6b6b;--green:#34d399}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#000000;color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  a{color:var(--txt);text-decoration:none}
   .layout{display:flex;min-height:100vh}
-  aside{width:220px;border-right:1px solid var(--line);padding:24px;flex-shrink:0}
-  aside .brand{font-weight:700;font-size:1.1rem}
-  aside .brand span{color:var(--gold)}
-  aside nav{margin-top:24px;display:flex;flex-direction:column;gap:8px}
-  aside nav a{color:var(--dim);text-decoration:none;padding:8px 12px;border-radius:6px}
-  aside nav a.active,aside nav a:hover{color:var(--txt);background:var(--panel)}
-  main{flex:1;padding:32px;max-width:900px}
-  h1{font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
-  .card .label{color:var(--dim);font-size:.85rem}
-  .card .value{font-size:1.8rem;font-weight:700;margin-top:4px}
+  aside{width:240px;border-right:1px solid var(--line);padding:24px 16px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{font-weight:700;font-size:1.1rem;padding:0 8px}
+  .brand span{color:var(--gold)}
+  nav{margin-top:28px;display:flex;flex-direction:column;gap:2px}
+  nav a{display:flex;align-items:center;gap:10px;color:var(--dim);padding:9px 12px;border-radius:8px;font-size:.92rem;cursor:pointer}
+  nav a:hover{color:var(--txt);background:var(--panel)}
+  nav a.active{color:var(--txt);background:var(--panel);border:1px solid var(--line)}
+  nav svg{width:18px;height:18px;flex-shrink:0}
+  .nav-sep{height:1px;background:var(--line);margin:12px 8px}
+  main{flex:1;padding:32px;max-width:1100px;min-width:0}
+  h1{font-size:1.7rem;font-weight:700;letter-spacing:-.02em}
+  h2{font-size:1.1rem;font-weight:600;margin-bottom:12px}
+  .sub{color:var(--dim);font-size:.9rem;margin-top:4px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .range{display:flex;gap:6px;flex-wrap:wrap}
+  .range button{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 14px;font-size:.82rem;cursor:pointer}
+  .range button.active{color:var(--txt);border-color:#ffffff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .card .label{color:var(--dim);font-size:.85rem;display:flex;align-items:center;gap:8px}
+  .card .value{font-size:1.7rem;font-weight:700;margin-top:6px;letter-spacing:-.02em}
   .card .value.gold{color:var(--gold)}
-  form{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
-  input{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px 14px;font-size:.95rem}
-  button{background:#ffffff;color:#000000;border:none;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer}
-  .err{color:#ff6b6b;margin-top:12px}
-  @media (max-width:640px){aside{display:none}}
+  .card .note{color:var(--dim);font-size:.8rem;margin-top:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:14px}
+  .panel p{color:var(--dim);font-size:.92rem}
+  .badge{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:.75rem;color:var(--dim)}
+  .badge.warn{color:var(--gold);border-color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600}
+  td.num{text-align:right}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.88rem}
+  .bar-row .name{width:110px;color:var(--dim);flex-shrink:0}
+  .bar-track{flex:1;height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:3px}
+  .bar-row .val{width:60px;text-align:right;color:var(--dim)}
+  .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+  .dot-ok{background:var(--green)} .dot-bad{background:var(--red)} .dot-unk{background:var(--dim)}
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .login-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:32px;width:100%;max-width:380px}
+  .login-card h1{font-size:1.5rem;margin-bottom:8px}
+  .login-card p{color:var(--dim);font-size:.9rem;margin-bottom:20px}
+  .login-card input{width:100%;background:#000000;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:11px 14px;font-size:.95rem;margin-bottom:12px}
+  .login-card button{width:100%;background:#ffffff;color:#000000;border:none;border-radius:8px;padding:11px;font-weight:600;cursor:pointer}
+  .err{color:var(--red);font-size:.88rem;margin-bottom:12px}
+  .hidden{display:none!important}
+  .skeleton{color:var(--dim);animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+  @media (max-width:760px){
+    aside{display:none}
+    main{padding:20px}
+    .grid2{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<div class="layout">
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <h1>Mr Kadi <span style="color:var(--gold)">Admin</span></h1>
+    <p>Enter the admin password to continue.</p>
+    <form id="login-form">
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+      <div class="err" id="err" hidden>Wrong password.</div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="layout hidden">
   <aside>
     <div class="brand">Mr Kadi <span>Admin</span></div>
-    <nav>
-      <a href="#" class="active">Dashboard</a>
-      <a href="./">Back to site</a>
+    <nav id="nav">
+      <a data-page="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+      <a data-page="realtime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Real-Time Analytics</a>
+      <a data-page="visitors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Visitors</a>
+      <a data-page="geography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Geography</a>
+      <a data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Traffic Sources</a>
+      <a data-page="devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Devices &amp; Browsers</a>
+      <a data-page="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Page Analytics</a>
+      <a data-page="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link Analytics</a>
+      <a data-page="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Reports</a>
+      <a data-page="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>System Status</a>
+      <a data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+      <div class="nav-sep"></div>
+      <a id="logout-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>
+      <a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Back to Website</a>
     </nav>
   </aside>
   <main>
-    <h1>Dashboard</h1>
-    <form id="login-form">
-      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
-      <button type="submit">Login</button>
-    </form>
-    <p class="err" id="err" hidden>Wrong password.</p>
-    <div id="stats" hidden>
-      <div class="cards">
-        <div class="card"><div class="label">Total visitors</div><div class="value gold" id="visitors">â€”</div></div>
-        <div class="card"><div class="label">Site</div><div class="value" style="font-size:1rem">mrkadii.github.io/MrKadii</div></div>
-        <div class="card"><div class="label">Status</div><div class="value" style="font-size:1rem">Online</div></div>
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <p class="sub" id="page-sub">Site statistics and health.</p>
+      </div>
+      <div class="range" id="range">
+        <button data-range="today" class="active">Today</button>
+        <button data-range="7d">Last 7 days</button>
+        <button data-range="30d">Last 30 days</button>
+        <button data-range="all">All time</button>
       </div>
     </div>
+
+    <section id="page-overview">
+      <div class="cards">
+        <div class="card"><div class="label">Total visitors</div><div class="value gold" id="stat-total">—</div><div class="note">All-time unique visits recorded by the counter.</div></div>
+        <div class="card"><div class="label">Today</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
+        <div class="card"><div class="label">Last 7 days</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
+        <div class="card"><div class="label">Last 30 days</div><div class="value skeleton">No Data Available</div><div class="note">Daily breakdown is not stored by the current counter.</div></div>
+      </div>
+      <div class="panel">
+        <h2>About these numbers</h2>
+        <p>The visitor counter only keeps a single all-time total. Daily, weekly and monthly figures, unique-visitor ratios, session duration and real-time data require a backend analytics service that is not yet configured. No values are estimated or invented here.</p>
+      </div>
+    </section>
+
+    <section id="page-realtime" class="hidden">
+      <div class="panel"><h2>Real-Time Analytics <span class="badge warn">Configuration Required</span></h2><p>Real-time data needs a backend analytics service (e.g. Cloudflare Workers + GA4). The current static counter cannot report live visitors.</p></div>
+    </section>
+    <section id="page-visitors" class="hidden">
+      <div class="panel"><h2>Visitors <span class="badge warn">Configuration Required</span></h2><p>Per-day and per-period visitor breakdowns are not available yet. Only the all-time total is tracked.</p></div>
+    </section>
+    <section id="page-geography" class="hidden">
+      <div class="panel"><h2>Geography <span class="badge warn">Configuration Required</span></h2><p>Country and city data is not collected yet. No location tracking is performed on visitors.</p></div>
+    </section>
+    <section id="page-sources" class="hidden">
+      <div class="panel"><h2>Traffic Sources <span class="badge warn">Configuration Required</span></h2><p>Referrer data is not recorded yet. Sources are not guessed.</p></div>
+    </section>
+    <section id="page-devices" class="hidden">
+      <div class="panel"><h2>Devices &amp; Browsers <span class="badge warn">Configuration Required</span></h2><p>Device and browser statistics are not collected yet. No fingerprinting is used.</p></div>
+    </section>
+    <section id="page-pages" class="hidden">
+      <div class="panel"><h2>Page Analytics <span class="badge warn">Configuration Required</span></h2><p>Per-page view counts are not recorded yet.</p></div>
+    </section>
+    <section id="page-links" class="hidden">
+      <div class="panel"><h2>Link Analytics <span class="badge warn">Configuration Required</span></h2><p>Link click tracking is not enabled yet. Download counts shown on the site are not verified downloads.</p></div>
+    </section>
+    <section id="page-reports" class="hidden">
+      <div class="panel"><h2>Reports <span class="badge warn">Configuration Required</span></h2><p>CSV export requires stored per-period data, which is not available yet.</p></div>
+    </section>
+    <section id="page-status" class="hidden">
+      <div class="panel">
+        <h2>System Status</h2>
+        <table>
+          <tr><th>Service</th><th>Status</th></tr>
+          <tr><td>Website (GitHub Pages)</td><td><span class="status-dot dot-ok"></span>Online</td></tr>
+          <tr><td>Visitor counter (abacus.jasoncameron.dev)</td><td id="status-counter"><span class="status-dot dot-unk"></span>Checking…</td></tr>
+          <tr><td>Admin panel version</td><td>2.0</td></tr>
+        </table>
+        <p style="margin-top:12px">Status is checked live when this page loads. Services are not shown as online without a real check.</p>
+      </div>
+    </section>
+    <section id="page-settings" class="hidden">
+      <div class="panel"><h2>Settings</h2><p>Password changes require a server-side update. The current password is stored as a hash in the page source, so it is not fully hidden — a proper backend auth setup is pending.</p></div>
+    </section>
   </main>
 </div>
+
 <script>
 (function(){
   var form = document.getElementById('login-form');
   var err = document.getElementById('err');
-  var stats = document.getElementById('stats');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var hash = 0;
@@ -68,12 +181,40 @@
     for (var i = 0; i < pw.length; i++) { hash = ((hash << 5) - hash + pw.charCodeAt(i)) | 0; }
     if (hash !== -1825794607) { err.hidden = false; return; }
     err.hidden = true;
-    stats.hidden = false;
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    loadTotal();
+    checkCounter();
+  });
+  document.getElementById('logout-link').addEventListener('click', function(){ location.reload(); });
+  var titles = {overview:'Overview',realtime:'Real-Time Analytics',visitors:'Visitors',geography:'Geography',sources:'Traffic Sources',devices:'Devices & Browsers',pages:'Page Analytics',links:'Link Analytics',reports:'Reports',status:'System Status',settings:'Settings'};
+  document.querySelectorAll('#nav a[data-page]').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.querySelectorAll('#nav a[data-page]').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+      document.getElementById('page-title').textContent = titles[a.dataset.page] || 'Admin';
+      document.querySelectorAll('main > section').forEach(function(s){ s.classList.add('hidden'); });
+      var sec = document.getElementById('page-' + a.dataset.page);
+      if (sec) sec.classList.remove('hidden');
+    });
+  });
+  document.querySelectorAll('#range button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#range button').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+    });
+  });
+  function loadTotal(){
     fetch('https://abacus.jasoncameron.dev/get/mrkadii/honreborn-bypass')
       .then(function(r){ return r.json(); })
-      .then(function(d){ document.getElementById('visitors').textContent = d.value; })
-      .catch(function(){ document.getElementById('visitors').textContent = 'â€”'; });
-  });
+      .then(function(d){ document.getElementById('stat-total').textContent = d.value; })
+      .catch(function(){ document.getElementById('stat-total').textContent = 'Unavailable'; });
+  }
+  function checkCounter(){
+    fetch('https://abacus.jasoncameron.dev/get/mrkadii/honreborn-bypass')
+      .then(function(r){ if(!r.ok) throw 0; document.getElementById('status-counter').innerHTML = '<span class="status-dot dot-ok"></span>Online'; })
+      .catch(function(){ document.getElementById('status-counter').innerHTML = '<span class="status-dot dot-bad"></span>Offline'; });
+  }
 })();
 </script>
 </body>
