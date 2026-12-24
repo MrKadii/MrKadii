@@ -51,7 +51,7 @@
     {
       "@type": "Question",
       "name": "How do I set it up?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Download Kurulum.exe, double-click it and accept the admin prompt. It installs automatically and the bypass runs in the background." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Download Install.exe, double-click it and accept the admin prompt. It installs automatically and the bypass runs in the background." }
     },
     {
       "@type": "Question",
@@ -368,8 +368,81 @@ vga: std</pre>
 </footer>
 
 <script>
-// Language toggle: English / Thai
+// Language toggle: English / Thai / Russian
 (function(){
+  var RU = {
+    'One-click HWID spoofing tool. It refreshes your machine identity so the HoN Reborn client sees you as a brand-new player.': 'Инструмент подмены HWID в один клик. Обновляет идентификатор машины, чтобы клиент HoN Reborn видел вас как нового игрока.',
+    'Heroes of Newerth Reborn HWID Bypass': 'Heroes of Newerth <span>Reborn</span> HWID Bypass',
+    'Join our Discord': 'Присоединиться к Discord',
+    'How does it work?': 'Как это работает?',
+    'Features': 'Возможности',
+    'Proxmox': 'Proxmox',
+    'ACD': 'ACD',
+    '-cpu host, -hypervisor, kvm=off': '-cpu host, -hypervisor, kvm=off',
+    'cpu: host + cores: 12': 'cpu: host + cores: 12',
+    'balloon: 0': 'balloon: 0',
+    'bios: ovmf': 'bios: ovmf',
+    'net0: e1000=…, bridge=vmbr0': 'net0: e1000=…, bridge=vmbr0',
+    'smbios1: uuid=…': 'smbios1: uuid=…',
+    'discard=on, ssd=1': 'discard=on, ssd=1',
+    'Setup': 'Установка',
+    'FAQ': 'Вопросы и ответы',
+    'Theme': 'Тема',
+    'What does it do?': 'Что это делает?',
+    'Machine identity': 'Идентификатор машины',
+    'Updates MachineGuid, NT Identifier, ComputerName and InstallDate with fresh unique values.': 'Обновляет MachineGuid, NT Identifier, ComputerName и InstallDate новыми уникальными значениями.',
+    'Hardware traces': 'Следы оборудования',
+    'Refreshes CPU identity/name, BIOS and SMBIOS registry caches, and changes the network adapter MAC address.': 'Обновляет идентификатор/имя CPU, кэши реестра BIOS и SMBIOS, а также меняет MAC-адрес сетевого адаптера.',
+    'Client state': 'Состояние клиента',
+    'Clears Juvio caches, install.bin and reconnect.cfg identities so the client reads the new identity right away.': 'Очищает кэши Juvio, а также идентификаторы install.bin и reconnect.cfg, чтобы клиент сразу прочитал новый идентификатор.',
+    'Safe': 'Безопасно',
+    'The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'Обход изменяет отпечаток только во время работы и не изменяет реальные значения оборудования.',
+    'Download': 'Скачать',
+    'Download the bypass installer from this page.': 'Скачайте установщик обхода с этой страницы.',
+    'Run the installer': 'Запустите установщик',
+    'Double-click Install.exe and accept the admin prompt. It installs automatically — no extra steps needed.': 'Дважды нажмите Install.exe и подтвердите запрос администратора. Установка произойдёт автоматически — дополнительных шагов не требуется.',
+    'Done': 'Готово',
+    'The bypass is now active. It runs in the background and automatically changes the machine fingerprint every time HoN Reborn starts.': 'Обход активирован. Он работает в фоне и автоматически изменяет отпечаток машины каждый раз при запуске HoN Reborn.',
+    'Log in': 'Вход',
+    'Open the HoN Reborn client and log in with your second account — it\'s a clean identity now.': 'Откройте клиент HoN Reborn и войдите со второго аккаунта — теперь это чистый идентификатор.',
+    'Full bypass with Proxmox': 'Полный обход с Proxmox',
+    'The most reliable method: run each account inside its own lightweight virtual machine. Every VM exposes completely separate hardware to the client — its own BIOS/SMBIOS tables, CPU string, MachineGuid and MAC address — so each account is seen as a distinct physical machine.': 'Самый надёжный метод: запуск каждого аккаунта в отдельной лёгкой виртуальной машине. Каждая VM показывает клиенту полностью отдельное оборудование — свои таблицы BIOS/SMBIOS, строку CPU, MachineGuid и MAC-адрес — поэтому каждый аккаунт воспринимается как отдельная физическая машина.',
+    'Install Proxmox VE': 'Установка Proxmox VE',
+    'Install Proxmox VE on a spare PC or mini-server (ISO from proxmox.com). Manage everything from the web UI at http://<ip>:8006 — no monitor needed after install.': 'Установите Proxmox VE на запасной ПК или мини-сервер (ISO с proxmox.com). Всё управляется через веб-интерфейс по адресу http://<ip>:8006 — после установки монитор не нужен.',
+    'Create one Windows VM per account': 'Создание одной Windows VM на аккаунт',
+    'Create a Windows 10/11 VM (virtio drivers, ~2 vCPU, 4 GB RAM is enough for HoN). Each VM generates its own unique machine fingerprint on first boot — that alone is already a clean HWID.': 'Создайте Windows 10/11 VM (драйверы virtio, ~2 vCPU, 4 ГБ RAM достаточно для HoN). Каждая VM генерирует уникальный отпечаток машины при первой загрузке — этого уже достаточно для чистого HWID.',
+    'Give every VM a distinct MAC': 'Назначение уникального MAC каждой VM',
+    'In the VM\'s Network settings set a unique macaddr per VM (e.g. B8:27:EB:00:00:01, ...:02). Without this, cloned VMs could share one adapter identity.': 'В настройках сети VM задайте уникальный macaddr для каждой VM (например, B8:27:EB:00:00:01, ...:02). Без этого клонированные VM могут иметь один и тот же идентификатор адаптера.',
+    'Clone for more accounts': 'Клонирование для дополнительных аккаунтов',
+    'Full-clone the template VM for each additional account. Every clone boots with a fresh identity; linked clones share disk but still present separate hardware to the client.': 'Полностью клонируйте шаблонную VM для каждого дополнительного аккаунта. Каждый клон загружается с новым идентификатором; связанные клоны используют общий диск, но всё равно показывают отдельное оборудование клиенту.',
+    'Polish inside the VM': 'Настройка внутри VM',
+    'Run the bypass installer inside the VM if you want an extra layer. Then launch HoN Reborn and log in — the account is independent.': 'Запустите установщик обхода внутри VM, если хотите дополнительный уровень. Затем запустите HoN Reborn и войдите — аккаунт будет независимым.',
+    'Recommended VM configuration': 'Рекомендуемая конфигурация VM',
+    'Tune the VM directly on the Proxmox host: nano /etc/pve/qemu-server/100.conf': 'Настройте VM напрямую на хосте Proxmox: nano /etc/pve/qemu-server/100.conf',
+    'Passes the real CPU model through and hides the KVM hypervisor signature, so the client sees bare-metal hardware instead of a virtual machine.': 'Пропускает реальную модель CPU и скрывает сигнатуру гипервизора KVM, поэтому клиент видит физическое железо, а не виртуальную машину.',
+    'Full host CPU feature set, all cores on one socket — closest match to a physical gaming PC, best in-game FPS.': 'Полный набор функций CPU хоста, все ядра на одном сокете — максимально близко к физическому игровому ПК, лучшая FPS в игре.',
+    'Disables memory ballooning so RAM stays fixed at 6 GB; no stutter from dynamic memory changes.': 'Отключает memory ballooning, поэтому RAM остаётся фиксированной на 6 ГБ; нет подтормаживаний из-за динамического изменения памяти.',
+    'UEFI firmware with a real EFI disk — matches how modern physical machines boot.': 'UEFI-прошивка с реальным EFI-диском — соответствует способу загрузки современных физических машин.',
+    'Give every VM its own unique MAC address on the bridge — one of the main fingerprints the client reads.': 'Назначение уникального MAC-адреса каждой VM на мосту — один из основных отпечатков, которые читает клиент.',
+    'A unique SMBIOS UUID per VM completes the identity: MAC + UUID + CPU string = a separate physical machine.': 'Уникальный SMBIOS UUID для каждой VM завершает идентификатор: MAC + UUID + строка CPU = отдельная физическая машина.',
+    'Enables TRIM on the ZFS SSD volume so disks stay fast even after many clones.': 'Включает TRIM на ZFS SSD-томе, поэтому диски остаются быстрыми даже после множества клонирований.',
+    'Clone workflow': 'Процесс клонирования',
+    'Tune one template VM, then full-clone it per account. Each clone keeps its own MAC/UUID and boots independent.': 'Настройте одну шаблонную VM, затем полностью клонируйте её для каждого аккаунта. Каждый клон сохраняет свой MAC/UUID и загружается независимо.',
+    'Why Proxmox: one physical machine hosts many fully isolated environments, each with its own hardware fingerprint — no per-account registry tinkering on the host, and everything is reproducible from the template VM.': 'Почему Proxmox: одна физическая машина хостит множество полностью изолированных сред, каждая со своим отпечатком оборудования — не нужно настраивать реестр для каждого аккаунта на хосте, и всё воспроизводится из шаблонной VM.',
+    'HoN ACD Soon': 'HoN ACD <span class="soon">Скоро</span>',
+    'Uncap the in-game camera zoom in HoN Reborn — zoom out for a wider field of view, zoom in for detail, beyond the default limits. Coming soon.': 'Снятие ограничения масштабирования камеры в HoN Reborn — отдаление для более широкого обзора, приближение для деталей, за пределами стандартных лимитов. Скоро.',
+    'What does it actually change?': 'Что именно это меняет?',
+    'Multiple accounts?': 'Несколько аккаунтов?',
+    'Need to restart the PC?': 'Нужна перезагрузка ПК?',
+    'Reversible?': 'Можно отменить?',
+    'Requirements?': 'Требования?',
+    'It writes fresh values into MachineGuid, NT Identifier, ComputerName and InstallDate, refreshes CPU/BIOS registry caches, sets a new MAC address, and clears the HoN Reborn client caches — so the next launch sees a completely new machine.': 'Записывает новые значения в MachineGuid, NT Identifier, ComputerName и InstallDate, обновляет кэши реестра CPU/BIOS, устанавливает новый MAC-адрес и очищает кэши клиента HoN Reborn — поэтому при следующем запуске будет видна полностью новая машина.',
+    'Yes. Each run generates a new identity, so a second account also appears as an independent player on the same machine.': 'Да. Каждый запуск генерирует новый идентификатор, поэтому второй аккаунт также отображается как независимый игрок на той же машине.',
+    'No reboot needed. Just close and reopen the HoN Reborn client — caches are cleared, so the new identity is read as soon as the window opens.': 'Перезагрузка не нужна. Просто закройте и снова откройте клиент HoN Reborn — кэши очищены, поэтому новый идентификатор будет прочитан сразу при открытии окна.',
+    'No. The bypass only changes the fingerprint at runtime and does not modify the real hardware values.': 'Нет. Обход изменяет отпечаток только во время работы и не изменяет реальные значения оборудования.',
+    'Windows 10 or 11. No PowerShell or extra dependencies needed — just download and run the installer.': 'Windows 10 или 11. PowerShell или дополнительные зависимости не нужны — просто скачайте и запустите установщик.',
+    'HoN Reborn HWID Bypass 2026 — Heroes of Newerth Reborn HWID spoof utility · Windows · Made by Mr Kadi': 'HoN Reborn HWID Bypass 2026 — утилита подмены HWID для Heroes of Newerth Reborn · Windows · Сделано Mr Kadi'
+  };
   var TH = {
     'One-click HWID spoofing tool. It refreshes your machine identity so the HoN Reborn client sees you as a brand-new player.': 'เครื่องมือเปลี่ยน HWID ในคลิกเดียว รีเฟรชข้อมูลประจำเครื่องของคุณเพื่อให้ไคลเอนต์ HoN Reborn มองว่าคุณเป็นผู้เล่นคนใหม่',
     'Heroes of Newerth Reborn HWID Bypass': 'Heroes of Newerth <span>Reborn</span> HWID Bypass',
@@ -400,7 +473,7 @@ vga: std</pre>
     'Download': 'ดาวน์โหลด',
     'Download the bypass installer from this page.': 'ดาวน์โหลดตัวติดตั้งบายพาสจากหน้านี้',
     'Run the installer': 'รันตัวติดตั้ง',
-    'Double-click Kurulum.exe and accept the admin prompt. It installs automatically — no extra steps needed.': 'ดับเบิลคลิก Kurulum.exe และยอมรับพรอมต์แอดมิน ติดตั้งอัตโนมัติ ไม่ต้องทำขั้นตอนอื่น',
+    'Double-click Install.exe and accept the admin prompt. It installs automatically — no extra steps needed.': 'ดับเบิลคลิก Install.exe และยอมรับพรอมต์แอดมิน ติดตั้งอัตโนมัติ ไม่ต้องทำขั้นตอนอื่น',
     'Done': 'เสร็จสิ้น',
     'The bypass is now active. It runs in the background and automatically changes the machine fingerprint every time HoN Reborn starts.': 'บายพาสทำงานแล้ว ทำงานเบื้องหลังและเปลี่ยนลายนิ้วมือเครื่องโดยอัตโนมัติทุกครั้งที่เปิด HoN Reborn',
     'Log in': 'เข้าสู่ระบบ',
@@ -445,37 +518,39 @@ vga: std</pre>
   };
   var SEL = '.tb-links a, #top h1, #top p, .btns .btn, summary h2, section > h2, .card h3, .card p, .step b, .step span, #proxmox h3, #proxmox p, #acd p, .tablist .tab, .tabpanel p, footer .wrap';
   function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
-  function render(th){
+  function render(lang){
     var root = document.documentElement;
-    root.setAttribute('lang', th ? 'th' : 'en');
+    root.setAttribute('lang', lang);
+    var dict = lang === 'th' ? TH : lang === 'ru' ? RU : null;
     var nodes = document.querySelectorAll(SEL);
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      // cache original markup + plain-text lookup key once, then always translate from them
       if (!el.hasAttribute('data-en')) {
         el.setAttribute('data-en', el.innerHTML);
         el.setAttribute('data-key', norm(el.textContent));
       }
       var k = el.getAttribute('data-key');
-      if (th && Object.prototype.hasOwnProperty.call(TH, k)) { el.innerHTML = TH[k]; }
-      else if (!th) { el.innerHTML = el.getAttribute('data-en'); }
+      if (dict && Object.prototype.hasOwnProperty.call(dict, k)) { el.innerHTML = dict[k]; }
+      else { el.innerHTML = el.getAttribute('data-en'); }
     }
     var lc = document.getElementById('lang-toggle');
-    if (lc) { lc.textContent = th ? 'EN' : 'ไทย'; }
+    if (lc) { lc.textContent = lang === 'th' ? 'EN' : lang === 'ru' ? 'EN' : 'EN/ไทย/РУ'; }
     var tb = document.getElementById('theme-toggle');
-    if (tb) { tb.textContent = th ? 'ธีม' : 'Theme'; }
+    if (tb) { tb.textContent = lang === 'th' ? 'ธีม' : 'Theme'; }
     var vc = document.getElementById('visitor-count');
     if (vc) {
       var m = vc.innerHTML.match(/<b>[\s\S]*?<\/b>/);
-      vc.innerHTML = (th ? 'ผู้เข้าชม: ' : 'Visitors: ') + (m ? m[0] : '—');
+      vc.innerHTML = (lang === 'th' ? 'ผู้เข้าชม: ' : lang === 'ru' ? 'Посетители: ' : 'Visitors: ') + (m ? m[0] : '—');
     }
-    try { localStorage.setItem('honbypass-lang', th ? 'th' : 'en'); } catch(e){}
+    try { localStorage.setItem('honbypass-lang', lang); } catch(e){}
   }
   var cur = 'en';
   try { cur = localStorage.getItem('honbypass-lang') || 'en'; } catch(e){}
-  render(cur === 'th');
+  if (cur !== 'en' && cur !== 'th' && cur !== 'ru') cur = 'en';
+  render(cur);
   document.getElementById('lang-toggle').addEventListener('click', function(){
-    render(document.documentElement.getAttribute('lang') !== 'th');
+    var next = document.documentElement.getAttribute('lang') === 'en' ? 'th' : document.documentElement.getAttribute('lang') === 'th' ? 'ru' : 'en';
+    render(next);
   });
 })();
 
