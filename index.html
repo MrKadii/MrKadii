@@ -576,6 +576,22 @@ vga: std</pre>
   for (var j=0;j<els.length;j++) io.observe(els[j]);
 })();
 
+// Open folded sections when navigated to via nav links
+(function(){
+  function openTarget(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.querySelector('details.fold');
+    if (d && !d.open) d.open = true;
+  }
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      openTarget(a.getAttribute('href').slice(1));
+    });
+  });
+  if (location.hash) openTarget(location.hash.slice(1));
+})();
+
 // FAQ tabs
 (function(){
   var tabs = document.querySelectorAll('.tablist .tab');
